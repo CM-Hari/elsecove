@@ -1,0 +1,16 @@
+Elsecove
+Required Notice: Copyright 2026 Hariharan Mageshanand (https://github.com/CM-Hari/elsecove)
+
+Licensed under the PolyForm Noncommercial License 1.0.0. The full text is in LICENSE.
+
+This product includes work by others:
+
+- xterm.js 6.0.0, copyright The xterm.js authors, SourceLair Private Company and Christopher Jeffrey, with its add-ons fit 0.11.0 (Copyright (c) 2019, The xterm.js authors) and web links 0.12.0 (Copyright (c) 2017, The xterm.js authors). MIT License. The text is in screens/xterm/LICENSE and is the same for all three.
+- Four site icons (GitHub, MDN, Stack Overflow and npm) from Simple Icons. CC0 1.0. The marks belong to their owners.
+- Crates from crates.io, written by many people. docs/third-party.md lists each one with its version and licence. Their texts, and that of the Rust standard library, are in docs/licences/crates.txt.
+
+On Windows it also includes WebView2Loader.dll, copyright Microsoft Corporation, under the licence of the WebView2 SDK (BSD 3-Clause). The text is in docs/licences/webview2.txt, and beside the program as WebView2Loader.txt. The program for Windows also holds parts of the MinGW-w64 runtime and of LLVM, which its compiler adds.
+
+In a finished app the texts are in Contents/Resources/licences (Mac), share/doc/elsecove (Linux) and the folder licences (Windows).
+
+It uses, and does not include, the WebKit of macOS, on Linux WebKitGTK and GTK from your distribution, and on Windows the WebView2 Runtime.

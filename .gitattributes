@@ -1,0 +1,12 @@
+# Files are kept byte for byte: the saved answers of the tests contain every kind of line ending.
+* -text
+
+*.png binary
+*.webp binary
+*.ico binary
+*.icns binary
+
+# Not counted as this project's own code, and folded in reviews.
+screens/xterm/** linguist-vendored
+crates/*/tests/golden/*.json linguist-generated
+crates/app/golden/*.json linguist-generated

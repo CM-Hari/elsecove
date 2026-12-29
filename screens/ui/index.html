@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: app:">
+  <title>Browser</title>
+  <link rel="stylesheet" href="look.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="tint"></div>
+  <div id="grab"></div>
+  <div id="frame"><main id="page" tabindex="-1"></main></div>
+
+  <section id="dock" aria-label="Panel" hidden><div id="dockgrip"></div><div id="dockhead" role="tablist"></div><div id="dockpane"></div></section>
+
+  <div id="notice" class="bar" role="status" hidden><p></p><button class="yes"></button><button class="no">Not now</button></div>
+  <form id="find" class="bar" role="search" hidden><input type="text" aria-label="Find in page" placeholder="Find in page" spellcheck="false" autocomplete="off"><span></span><button type="button" class="icon" id="findup" aria-label="Previous match"></button><button type="button" class="icon" id="finddown" aria-label="Next match"></button><button type="button" class="icon" id="findshut" aria-label="Close"></button></form>
+
+  <div id="pickbar" class="bar" role="status" hidden></div>
+
+  <nav id="side" aria-label="Sidebar">
+    <div id="top"><button id="hide" class="icon"></button><span class="gap"></span>
+      <button id="back" class="icon" aria-label="Back" title="Back  ⌘["><svg viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
+      <button id="forward" class="icon" aria-label="Forward" title="Forward  ⌘]"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
+      <button id="reload" class="icon" aria-label="Reload" title="Reload  ⌘R"><svg viewBox="0 0 16 16"><path class="go" d="M12.7 6.2A5 5 0 1 0 13 8.6M13 3.2v3.2H9.8"/><path class="halt" d="m4.5 4.5 7 7M11.5 4.5l-7 7"/></svg></button></div>
+    <div id="pill"><button id="address" title="Search or enter address  ⌘L"></button><button id="copylink" class="icon" title="Copy link  ⇧⌘C" aria-label="Copy link"></button></div>
+    <div id="kit" role="group" aria-label="Developer"></div>
+    <div id="favs" aria-label="Favourites"></div>
+    <div id="slide">
+      <div id="head"><button id="spacename" title="Change colour and icon"></button><button id="more" class="icon" aria-label="Space menu" title="Space menu"></button></div>
+      <div id="scroll">
+        <button id="extra" class="line" hidden></button>
+        <div id="pins" class="tabs" data-kind="pin" role="tablist" aria-label="Pinned tabs"></div>
+        <div id="running"></div>
+        <div id="rule"><button id="clear" title="Close every tab below the line">Clear</button></div>
+        <button id="new" class="line" title="New tab  ⌘T" aria-label="New tab"></button>
+        <div id="today" class="tabs" data-kind="today" role="tablist" aria-label="Tabs"></div>
+      </div>
+    </div>
+    <div id="toast" role="status"></div>
+    <div id="look" hidden></div>
+    <div id="foot"><div id="spaces" role="tablist" aria-label="Spaces"></div><button id="ai" class="icon" title="AI tools" aria-label="AI tools"></button><button id="rack" class="icon" title="Servers  ⌘K" aria-label="Servers"></button><button id="add" class="icon" title="New space  ⌘N" aria-label="New space"></button></div>
+    <div id="grip"></div>
+  </nav>
+
+  <form id="pickcard" aria-label="Comment on the selected part" hidden></form>
+  <div id="command" hidden><div id="box" role="dialog" aria-label="Search or enter address"><div id="line"><span id="glass"></span><input id="query" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" role="combobox" aria-controls="hits" aria-expanded="true" aria-label="Search or enter address"></div><div id="hits" role="listbox"></div></div></div>
+  <dialog id="servers" class="sheet" aria-label="Servers"></dialog>
+  <dialog id="tools" class="sheet" aria-label="AI tools"></dialog>
+  <dialog id="ask"><form method="dialog"><h2></h2><p></p><input type="password" autocomplete="off" aria-label="Answer"><div class="row"><button type="button" class="no">Cancel</button><button class="yes"></button></div></form></dialog>
+  <script type="module" src="ui.js"></script>
+</body>
+</html>

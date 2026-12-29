@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A security problem
+    url: https://github.com/CM-Hari/elsecove/blob/main/SECURITY.md#reporting-a-problem
+    about: Please do not open a public issue. This page says how to report it.

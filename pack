@@ -1,0 +1,29 @@
+#!/bin/bash
+# Builds the finished app for this Mac into dist/, or into the folder you name. It is signed for this Mac only, not by a registered developer.
+set -euo pipefail
+[ "$(uname)" != Linux ] || exec "$(dirname "$0")/pack-linux" "$@"
+here=$(cd "$(dirname "$0")" && pwd); out=${1:-$here/dist}
+# A program with an add-on can have a name of its own: PRODUCT is then its Cargo.toml.
+settings=${PRODUCT:-$here/Cargo.toml}; [ -n "${PRODUCT:-}" ] && of=package || of=workspace.package
+word() { sed -n "/^\[$1\]/,/^\[/s/^$2 = \"\(.*\)\"/\1/p" "$settings" | head -1; }
+name=$(word '[a-z]*\.metadata\.product' name); id=$(word '[a-z]*\.metadata\.product' app-id); version=$(word $of version)
+[ -n "$name" ] && [ -n "$id" ] && [ -n "$version" ] || { echo "The name, app-id or version is missing in Cargo.toml" >&2; exit 1; }
+# With an add-on it is another program, which is built already. See docs/add-ons.md.
+program=${PROGRAM:-}
+# Rust writes the folders of the source into the program, and with them your user name. These two lines leave that out.
+export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$here=. --remap-path-prefix=$HOME=~"
+[ -n "$program" ] || { "$here/dev" build -p app --release; program="${CARGO_TARGET_DIR:-$here/target}/release/app"; }
+app="$out/$name.app"; new="$out/.$name.new"
+rm -rf "$new"; mkdir -p "$new/Contents/MacOS" "$new/Contents/Resources"
+cp "$program" "$new/Contents/MacOS/$name"; cp "$here/icon/icon.icns" "$new/Contents/Resources/icon.icns"
+texts="$new/Contents/Resources/licences"; mkdir "$texts"
+cp "$here/LICENSE" "$here/NOTICE" "$here/docs/licences/crates.txt" "$texts/"; cp "$here/screens/xterm/LICENSE" "$texts/xterm.txt"
+plist="$new/Contents/Info.plist"; put() { /usr/libexec/PlistBuddy -c "Add :$1 $2 $3" "$plist" > /dev/null; }
+put CFBundleName string "$name"; put CFBundleDisplayName string "$name"; put CFBundleExecutable string "$name"; put CFBundleIdentifier string "$id"
+put CFBundleIconFile string icon; put CFBundlePackageType string APPL; put CFBundleShortVersionString string "$version"; put CFBundleVersion string "$version"
+put LSMinimumSystemVersion string 14.0; put LSApplicationCategoryType string public.app-category.developer-tools; put NSHighResolutionCapable bool true
+# Without this WebKit refuses every plain http page, and with it localhost.
+put NSAppTransportSecurity dict ""; put NSAppTransportSecurity:NSAllowsArbitraryLoads bool true
+codesign --force --sign - "$new"
+codesign --verify --strict "$new"
+rm -rf "$app"; mv "$new" "$app"; echo "$app"

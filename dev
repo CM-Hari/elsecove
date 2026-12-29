@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs cargo with the toolchain in .toolchain if there is one, or with your own: ./dev run, ./dev test
+here=$(cd "$(dirname "$0")" && pwd)
+if [ -x "$here/.toolchain/cargo/bin/cargo" ]; then
+  export RUSTUP_HOME="$here/.toolchain/rustup" CARGO_HOME="$here/.toolchain/cargo"
+  PATH="$here/.toolchain/cargo/bin:$PATH"
+fi
+cd "$here" && exec cargo "$@"

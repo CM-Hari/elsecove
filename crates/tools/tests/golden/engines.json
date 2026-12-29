@@ -1,0 +1,6 @@
+[
+{"id":"google","name":"Google","url":"https://www.google.com/search?q=","suggest":"https://suggestqueries.google.com/complete/search?client=firefox&q="},
+{"id":"duckduckgo","name":"DuckDuckGo","url":"https://duckduckgo.com/?q=","suggest":"https://duckduckgo.com/ac/?type=list&q="},
+{"id":"bing","name":"Bing","url":"https://www.bing.com/search?q=","suggest":"https://api.bing.com/osjson.aspx?query="},
+{"id":"brave","name":"Brave Search","url":"https://search.brave.com/search?q=","suggest":"https://search.brave.com/api/suggest?q="}
+]

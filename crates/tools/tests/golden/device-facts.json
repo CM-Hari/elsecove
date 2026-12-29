@@ -1,0 +1,7 @@
+[
+["browsers",{"safari":"Safari","chrome":"Chrome","brave":"Brave"}],
+["versions",{"ios":"27.3","chrome":"159","build":"159.0.8154.107","checked":"2026-12-25"}],
+["first","iphone-18-pro"],
+["groups",[["iPhone",["iphone-18-pro","iphone-18-pro-max","iphone-duo","iphone-duo-open","iphone-air","iphone-17-pro","iphone-17","iphone-17e","iphone-16","iphone-15","iphone-14","iphone-13-mini","iphone-se"]],["iPad",["ipad-pro-13","ipad-pro-11","ipad-air-13","ipad-air-11","ipad","ipad-mini"]],["Google Pixel",["pixel-11","pixel-11-pro","pixel-11-pro-xl","pixel-10a","pixel-11-pro-fold","pixel-11-pro-fold-open"]],["Samsung Galaxy",["galaxy-s26","galaxy-s26-ultra","galaxy-a57","galaxy-a17","galaxy-a07","galaxy-z-flip8-closed","galaxy-z-flip8","galaxy-z-fold8-ultra","galaxy-z-fold8-ultra-open"]],["Xiaomi",["redmi-note-15-pro"]],["Android tablets",["pixel-tablet","galaxy-tab-s12-ultra","galaxy-tab-s11","galaxy-tab-a11-plus"]]]],
+["unknown","iphone-18-pro"]
+]

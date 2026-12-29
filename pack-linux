@@ -1,0 +1,74 @@
+#!/bin/bash
+# Builds the finished app for this Linux computer into dist/, or into the folder you name: a package for Debian and Ubuntu, and an archive for all others.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd); out=${1:-$here/dist}
+# A program with an add-on can have a name of its own: PRODUCT is then its Cargo.toml.
+settings=${PRODUCT:-$here/Cargo.toml}; [ -n "${PRODUCT:-}" ] && of=package || of=workspace.package
+word() { sed -n "/^\[$1\]/,/^\[/s/^$2 = \"\(.*\)\"/\1/p" "$settings" | head -1; }
+product='[a-z]*\.metadata\.product'; name=$(word "$product" name); id=$(word "$product" id); app=$(word "$product" app-id); version=$(word $of version)
+[ -n "$name" ] && [ -n "$id" ] && [ -n "$app" ] && [ -n "$version" ] || { echo "The name, id, app-id or version is missing in Cargo.toml" >&2; exit 1; }
+# With an add-on it is another program, which is built already. See docs/add-ons.md.
+program=${PROGRAM:-}
+# Rust writes the folders of the source into the program, and with them your user name. These two lines leave that out.
+export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$here=. --remap-path-prefix=$HOME=~"
+[ -n "$program" ] || { "$here/dev" build -p app --release; program="${CARGO_TARGET_DIR:-$here/target}/release/app"; }
+new=$(mktemp -d); chmod 755 "$new"; trap 'rm -rf "$new"' EXIT; top="$new/usr"; mkdir -p "$out"
+install -Dm755 "$program" "$top/bin/$id"
+install -Dm644 "$here/icon/icon.png" "$top/share/icons/hicolor/512x512/apps/$app.png"
+for text in LICENSE NOTICE docs/licences/crates.txt; do install -Dm644 "$here/$text" "$top/share/doc/$id/$(basename "$text")"; done
+install -Dm644 "$here/screens/xterm/LICENSE" "$top/share/doc/$id/xterm.txt"
+# Debian and Ubuntu look for this name.
+{ cat "$here/NOTICE"; echo; cat "$here/LICENSE"; } > "$top/share/doc/$id/copyright"; chmod 644 "$top/share/doc/$id/copyright"
+install -d "$top/share/applications"; cat > "$top/share/applications/$app.desktop" <<END
+[Desktop Entry]
+Type=Application
+Name=$name
+Comment=The browser for apps that live on your server
+Exec=$id
+Icon=$app
+StartupWMClass=$app
+Categories=Development;WebDevelopment;
+Terminal=false
+END
+# Unpacked in /usr/local or in .local of your home folder, everything is where a desktop looks for it.
+tar -C "$top" --owner=0 --group=0 -czf "$out/$id-$version-linux-$(uname -m).tar.gz" bin share; echo "$out/$id-$version-linux-$(uname -m).tar.gz"
+command -v dpkg-shlibdeps > /dev/null || exit 0
+arch=$(dpkg --print-architecture); mkdir "$new/debian"; touch "$new/debian/control"
+needs=$(cd "$new" && dpkg-shlibdeps -O "$top/bin/$id" 2> /dev/null | sed -n 's/^shlibs:Depends=//p'); [ -n "$needs" ] || { echo "The libraries it needs could not be found out" >&2; exit 1; }
+rm -r "$new/debian"; mkdir -p "$new/DEBIAN" "$new/etc/apparmor.d"
+# WebKit shuts every page into a sandbox. Since 24.04, Ubuntu lets only programs that are named in such a file build one. It gives no other rights.
+cat > "$new/etc/apparmor.d/$id" <<END
+abi <abi/4.0>,
+include <tunables/global>
+
+profile $id /usr/bin/$id flags=(unconfined) {
+  userns,
+  include if exists <local/$id>
+}
+END
+echo "/etc/apparmor.d/$id" > "$new/DEBIAN/conffiles"
+cat > "$new/DEBIAN/postinst" <<END
+#!/bin/sh
+set -e
+if [ "\$1" = configure ] && [ -d /sys/kernel/security/apparmor ] && command -v apparmor_parser > /dev/null; then apparmor_parser -r -T -W /etc/apparmor.d/$id || true; fi
+END
+cat > "$new/DEBIAN/prerm" <<END
+#!/bin/sh
+set -e
+if [ "\$1" = remove ] && [ -d /sys/kernel/security/apparmor ] && command -v apparmor_parser > /dev/null; then apparmor_parser -R /etc/apparmor.d/$id || true; fi
+END
+chmod 755 "$new/DEBIAN/postinst" "$new/DEBIAN/prerm"
+cat > "$new/DEBIAN/control" <<END
+Package: $id
+Version: $version
+Architecture: $arch
+Maintainer: The $name authors
+Section: web
+Priority: optional
+Installed-Size: $(du -sk "$top" | cut -f1)
+Depends: $needs, openssh-client
+Recommends: xdg-desktop-portal, gstreamer1.0-plugins-good
+Description: The browser for apps that live on your server
+ Opens what runs on your server, with nothing but SSH.
+END
+dpkg-deb --root-owner-group --build "$new" "$out/${id}_${version}_$arch.deb" > /dev/null; echo "$out/${id}_${version}_$arch.deb"

@@ -1,0 +1,285 @@
+{
+ "now": 1790000000000,
+ "steps": [
+  {
+   "space": "This Mac",
+   "url": "https://www.github.com/rust-lang/rust",
+   "title": "The Rust repository",
+   "at": 1789820000000
+  },
+  {
+   "space": "This Mac",
+   "url": "https://doc.rust-lang.org/std/",
+   "title": "std - Rust",
+   "at": 1789892000000
+  },
+  {
+   "space": "This Mac",
+   "url": "https://doc.rust-lang.org/std/",
+   "title": "std - Rust",
+   "at": 1789989200000
+  },
+  {
+   "space": "This Mac",
+   "url": "https://news.ycombinator.com/",
+   "title": "Hacker News",
+   "at": 1789996400000
+  },
+  {
+   "space": "This Mac",
+   "url": "https://news.ycombinator.com/news",
+   "title": "Hacker News",
+   "at": 1789992800000
+  },
+  {
+   "space": "This Mac",
+   "url": "ftp://example.com/",
+   "title": "no",
+   "at": 1789996400000
+  },
+  {
+   "space": "This Mac",
+   "url": "https://shop.example/a?__cf_chl_tk=abc&x=1",
+   "title": "Just a moment...",
+   "at": 1789982000000
+  },
+  {
+   "space": "server",
+   "url": "http://localhost:3000/",
+   "title": "My app",
+   "at": 1789996400000
+  },
+  {
+   "space": "This Mac",
+   "url": "https://münchen.example/ü?q=1",
+   "title": "Über uns",
+   "at": 1789280000000
+  }
+ ],
+ "names": [
+  [
+   "This Mac",
+   "https://shop.example/a?x=1",
+   "Just a moment..."
+  ],
+  [
+   "This Mac",
+   "https://shop.example/a?x=1",
+   "The shop"
+  ],
+  [
+   "server",
+   "http://localhost:3000/",
+   ""
+  ]
+ ],
+ "recent": {
+  "This Mac": [
+   {
+    "url": "https://news.ycombinator.com/",
+    "title": "Hacker News",
+    "at": 1789996400000,
+    "n": 1
+   },
+   {
+    "url": "https://doc.rust-lang.org/std/",
+    "title": "std - Rust",
+    "at": 1789989200000,
+    "n": 2
+   },
+   {
+    "url": "https://shop.example/a?x=1",
+    "title": "The shop",
+    "at": 1789982000000,
+    "n": 1
+   },
+   {
+    "url": "https://www.github.com/rust-lang/rust",
+    "title": "The Rust repository",
+    "at": 1789820000000,
+    "n": 1
+   },
+   {
+    "url": "https://münchen.example/ü?q=1",
+    "title": "Über uns",
+    "at": 1789280000000,
+    "n": 1
+   }
+  ],
+  "server": [
+   {
+    "url": "http://localhost:3000/",
+    "title": "My app",
+    "at": 1789996400000,
+    "n": 1
+   }
+  ],
+  "none": []
+ },
+ "find": [
+  {
+   "q": "rust",
+   "got": [
+    {
+     "url": "https://doc.rust-lang.org/std/",
+     "title": "std - Rust",
+     "at": 1789989200000,
+     "n": 2
+    },
+    {
+     "url": "https://www.github.com/rust-lang/rust",
+     "title": "The Rust repository",
+     "at": 1789820000000,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "q": "RUST std",
+   "got": [
+    {
+     "url": "https://doc.rust-lang.org/std/",
+     "title": "std - Rust",
+     "at": 1789989200000,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "q": "git",
+   "got": [
+    {
+     "url": "https://www.github.com/rust-lang/rust",
+     "title": "The Rust repository",
+     "at": 1789820000000,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "q": "news",
+   "got": [
+    {
+     "url": "https://news.ycombinator.com/",
+     "title": "Hacker News",
+     "at": 1789996400000,
+     "n": 1
+    },
+    {
+     "url": "https://news.ycombinator.com/news",
+     "title": "Hacker News",
+     "at": 1789992800000,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "q": "hacker",
+   "got": [
+    {
+     "url": "https://news.ycombinator.com/",
+     "title": "Hacker News",
+     "at": 1789996400000,
+     "n": 1
+    },
+    {
+     "url": "https://news.ycombinator.com/news",
+     "title": "Hacker News",
+     "at": 1789992800000,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "q": "über",
+   "got": [
+    {
+     "url": "https://münchen.example/ü?q=1",
+     "title": "Über uns",
+     "at": 1789280000000,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "q": "shop",
+   "got": [
+    {
+     "url": "https://shop.example/a?x=1",
+     "title": "The shop",
+     "at": 1789982000000,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "q": "zzz",
+   "got": []
+  },
+  {
+   "q": "",
+   "got": []
+  },
+  {
+   "q": "example",
+   "got": [
+    {
+     "url": "https://shop.example/a?x=1",
+     "title": "The shop",
+     "at": 1789982000000,
+     "n": 1
+    },
+    {
+     "url": "https://münchen.example/ü?q=1",
+     "title": "Über uns",
+     "at": 1789280000000,
+     "n": 1
+    }
+   ]
+  }
+ ],
+ "kept": {
+  "spaces": {
+   "This Mac": {
+    "https://www.github.com/rust-lang/rust": {
+     "n": 1,
+     "at": 1789820000000,
+     "title": "The Rust repository"
+    },
+    "https://doc.rust-lang.org/std/": {
+     "n": 2,
+     "at": 1789989200000,
+     "title": "std - Rust"
+    },
+    "https://news.ycombinator.com/": {
+     "n": 1,
+     "at": 1789996400000,
+     "title": "Hacker News"
+    },
+    "https://news.ycombinator.com/news": {
+     "n": 1,
+     "at": 1789992800000,
+     "title": "Hacker News"
+    },
+    "https://shop.example/a?x=1": {
+     "n": 1,
+     "at": 1789982000000,
+     "title": "The shop"
+    },
+    "https://münchen.example/ü?q=1": {
+     "n": 1,
+     "at": 1789280000000,
+     "title": "Über uns"
+    }
+   },
+   "server": {
+    "http://localhost:3000/": {
+     "n": 1,
+     "at": 1789996400000,
+     "title": "My app"
+    }
+   }
+  },
+  "icons": {}
+ }
+}

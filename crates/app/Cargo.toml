@@ -1,0 +1,31 @@
+[package]
+name = "app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+base64 = "0.22"
+base.workspace = true
+facts.workspace = true
+gate.workspace = true
+link.workspace = true
+tokio = { workspace = true, features = ["io-std"] }
+tools.workspace = true
+engine.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+indexmap = { version = "2", features = ["serde"] }
+portable-pty = "0.9"
+getrandom = "0.4"
+regex = "1"
+url = "2"
+# For https requests that you write yourself: what macOS offers adds headers of its own to them. The certificates are still checked by macOS.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+rustls-platform-verifier = "0.6"

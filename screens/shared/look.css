@@ -1,0 +1,8 @@
+/* The colours of the app, shared by its interface, terminal and phone windows. A space looks the same wherever you see it.
+   Greys are plain. The only colour is the space's own: --hue says which one, --tone how much of it (0 to 1.6). */
+:root {
+  color-scheme: light dark; --hue: 240; --tone: 1; --ease-out: cubic-bezier(.22, 1, .36, 1); --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --card: light-dark(#ffffff, #18181a); --raised: light-dark(#ffffff, #202022); --field: light-dark(#f0f0f2, #29292c); --panel: light-dark(#fafafb, #1d1d1f);
+  --ink: light-dark(#171717, #ededed); --soft: light-dark(#57575b, #a1a1a6); --line: light-dark(#e6e6e8, #2f2f32); --edge: light-dark(rgb(0 0 0 / .16), rgb(255 255 255 / .14));
+  --accent: light-dark(oklch(.44 calc(.09 * var(--tone)) var(--hue)), oklch(.8 calc(.1 * var(--tone)) var(--hue))); --on-accent: light-dark(#ffffff, #0e1412); --bad: light-dark(#c22525, #ff8a80);
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>Terminal</title>
+  <link rel="stylesheet" href="xterm.css">
+  <link rel="stylesheet" href="look.css">
+  <link rel="stylesheet" href="term.css">
+</head>
+<body>
+  <div id="tabs" role="tablist" aria-label="Shells" hidden></div>
+  <main id="screens"></main>
+  <div id="empty" hidden><p></p><button>New shell</button></div>
+  <div id="hint" hidden></div>
+  <form id="paste" role="alertdialog" aria-label="Paste" hidden><p></p><pre></pre><div><button type="button" class="no">Cancel</button><button class="yes">Paste</button></div></form>
+  <script type="module" src="term.js"></script>
+</body>
+</html>

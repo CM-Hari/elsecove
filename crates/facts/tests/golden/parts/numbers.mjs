@@ -1,0 +1,8 @@
+// How JavaScript reads and writes numbers and spaces.
+export default ({ save, rnd, pick, ODD, NUMBERS }) => {
+  const long = '9007199254740993', texts = new Set([...NUMBERS, ...ODD, 'undefined', 'null', 'true', '1 2', ' 12 ', '\ufeff12\u2028', '\x8512', '- 1', '--1', '+-1', '1e+', '1e+5x', '1.2.3', '..5', '-.5e1', '+.e3', '.', '-', '-.', 'e5', 'Infinityx', '-Infinity ', 'infinity', '0x1p3', '-0x10', '+0x10', '0x1F kB', '0xg', '0b2', '0B11', '0O17', '0x' + 'f'.repeat(13), '0x' + 'f'.repeat(14), '0x20000000000001', '0x20000000000003', '0x200000000000011', '0x20000000000001000000000000000000001', '0x' + 'f'.repeat(300), '0b1' + '0'.repeat(1100), long, long + '0'.repeat(20) + '1', '8' + '9'.repeat(320), '1.7976931348623159e308', '2.2250738585072011e-308', '6 kB', '12abc', '1.20 0.90', '1.5e3 x', '100000000000000000000', '1000000000000000000000', '0.000001', '0.0000001', '123456789.123456789']);
+  for (let i = 0; i < 400; i++) texts.add(Array.from({ length: 1 + rnd(5) }, () => pick(rnd(3) ? NUMBERS.filter(n => n.length < 30) : ODD)).join(rnd(2) ? '' : ' '));
+  save('numbers.json', [...texts].map(t => [t, String(Number(t)), String(parseFloat(t)), String(parseInt(t)), t.trim(), t.trim().split(/\s+/)]));
+  const halves = [0, -0, .5, 1.5, 2.5, -.5, -1.5, -2.5, .49999999999999994, -.49999999999999994, -.50000000000000006, 1e20, -1e20, 4503599627370495.5, 4503599627370497.5, 1e-9, -1e-9, 99.5, 99.49999999999999, ...Array.from({ length: 200 }, () => (rnd(1e6) - 5e5) / pick([2, 3, 7, 10, 1000]))];
+  save('round.json', halves.map(n => [Object.is(n, -0) ? '-0' : String(n), String(Math.round(n))]));
+};
