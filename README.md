@@ -12,7 +12,7 @@
 [![Status: early version](https://img.shields.io/badge/status-early%20version-1F43E0)](TODO.md)
 [![Runs on macOS, Linux and Windows](https://img.shields.io/badge/runs%20on-macOS%20%7C%20Linux%20%7C%20Windows-1F43E0)](#where-it-runs)
 [![Rust 1.95 or later](https://img.shields.io/badge/Rust-1.95%2B-1F43E0?logo=rust&logoColor=white)](Cargo.toml)
-[![Licence: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-1F43E0)](#licence)
+[![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-1F43E0)](#licence)
 
 **[elsecove.com](https://elsecove.com)** | [User guide](docs/guide.md) | [Security](SECURITY.md) | [Contributing](CONTRIBUTING.md) | [Decisions](docs/decisions) | [What is missing](TODO.md)
 
@@ -72,16 +72,16 @@ Download the file for your system from the [latest release](https://github.com/C
 
 | System | File |
 |---|---|
-| Mac with Apple silicon | `elsecove-0.1.1-mac-arm64.zip` |
-| Ubuntu 24.04 | `elsecove_0.1.1_amd64.deb` |
-| Another Linux on x86-64 | `elsecove-0.1.1-linux-x86_64.tar.gz` |
-| Windows 11 | `elsecove-0.1.1-windows-x64.zip` |
+| Mac with Apple silicon | `elsecove-0.1.2-mac-arm64.zip` |
+| Ubuntu 24.04 | `elsecove_0.1.2_amd64.deb` |
+| Another Linux on x86-64 | `elsecove-0.1.2-linux-x86_64.tar.gz` |
+| Windows 11 | `elsecove-0.1.2-windows-x64.zip` |
 
 > [!IMPORTANT]
 > The app is not signed by a developer that Apple or Microsoft knows, so both systems warn you the first time. The release has a file `SHA256SUMS` to compare your download with.
 
 - **On a Mac**, unpack the file and move Elsecove to your Applications folder. The first time, macOS says that Elsecove was not opened. Click **Done**, not the button that deletes it. Then open **System Settings**, go to **Privacy & Security**, scroll down and click **Open Anyway**.
-- **On Ubuntu**, install the package with `sudo apt install ./elsecove_0.1.1_amd64.deb`. Ubuntu lets only programs that it knows by name shut websites into a sandbox, and the package brings that permission. Without it the app says so and closes.
+- **On Ubuntu**, install the package with `sudo apt install ./elsecove_0.1.2_amd64.deb`. Ubuntu lets only programs that it knows by name shut websites into a sandbox, and the package brings that permission. Without it the app says so and closes.
 - **On another Linux**, unpack the archive in `/usr/local` or in `~/.local`. You need `ssh`, GTK and WebKitGTK from your distribution, see [where it runs](#where-it-runs).
 - **On Windows**, unpack the archive, keep the files together and open `Elsecove.exe`.
 
@@ -147,10 +147,10 @@ Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING
 
 ## Licence
 
-The code is open to read, change and share, but **not for commercial use**. It is under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+Elsecove is open source, under the [GNU General Public License, version 3](LICENSE).
 
-Any noncommercial use is free, such as hobby projects, study and research. Charities, schools, public research and government offices may use it too.
+You may use it for anything, also at work and for paid work. You may change it and pass it on, for free or for money. If you give the app or a changed copy to others, they must be able to get its source code under the same licence.
 
-Any commercial use needs permission first. That includes selling the app or a changed copy, putting its code into a product or service, and using it for paid work. To ask, open an issue called "Commercial licence" and say what you want to do.
+The licence does not give you the name Elsecove or its logo. Please choose others for a version of your own.
 
-This is called "source available". It is not an open-source licence, because those have to allow commercial use. This is a short version, and only the text of the licence counts. [NOTICE](NOTICE) lists the work of others in the app, which keeps its own licences. Every finished app has their texts inside.
+This is a short version, and only the text of the licence counts. [NOTICE](NOTICE) lists the work of others in the app, which keeps its own licences. Every finished app has their texts inside.

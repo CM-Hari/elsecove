@@ -1,7 +1,15 @@
 Elsecove
-Required Notice: Copyright 2026 Hariharan Mageshanand (https://github.com/CM-Hari/elsecove)
+Copyright 2026 Hariharan Mageshanand (https://github.com/CM-Hari/elsecove)
 
-Licensed under the PolyForm Noncommercial License 1.0.0. The full text is in LICENSE.
+This program is free software. You can redistribute it and change it under the terms of the GNU General Public License, version 3, as published by the Free Software Foundation. The full text is in LICENSE.
+
+It is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY, without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Additional term under section 7(e) of the licence: it grants no rights under trademark law to the name Elsecove or its logo.
+
+Additional permission under section 7 of the licence: you may combine this program with WebView2Loader.dll from Microsoft and pass on the result, and you do not have to pass on the source code of that file.
+
+The source code is at https://github.com/CM-Hari/elsecove.
 
 This product includes work by others:
 

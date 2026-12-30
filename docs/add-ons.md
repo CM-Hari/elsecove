@@ -31,6 +31,8 @@ For Windows, `./pack-windows` builds it as well. Set `PACKAGE` to the name of it
 
 An add-on runs with the same rights as the app: it can read your files and use your SSH logins. Only build one that you trust.
 
+An add-on becomes part of the finished app, and the app is under the [GPL](../LICENSE). If you give the finished app to others, your add-on has to be under the GPL too, with its source code.
+
 ## Write one
 
 [sample.rs](../crates/app/examples/sample.rs) is the smallest useful add-on, and the tests run against it. Try it with `./dev run -p app --example sample`.

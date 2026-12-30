@@ -1,5 +1,13 @@
 # Changes
 
+## 0.1.2 (30 December 2026)
+
+Elsecove is now open source, under the [GNU General Public License, version 3](https://github.com/CM-Hari/elsecove/blob/main/LICENSE). You may use it for anything, also at work. You may change it and pass it on, as long as the people who get it can also get its source code under the same licence.
+
+Until 0.1.1 it was under the PolyForm Noncommercial License, which did not allow commercial use.
+
+Nothing else in the app has changed since 0.1.1.
+
 ## 0.1.1 (30 December 2026)
 
 Elsecove has a new logo and a new app icon: a hand-cut "e:" with a red and a blue dot. The blue icon with the address bar is gone, on the Mac, on Linux and on Windows. A Mac that shows dark or tinted icons gets a version of its own.
@@ -30,4 +38,4 @@ The first release: a light browser for developers whose apps run on a remote ser
 - `https://localhost` of a server does not open yet. `http://localhost` does.
 - [All known limits](https://github.com/CM-Hari/elsecove/blob/main/docs/guide.md#known-limits)
 
-Free for noncommercial use, under the [PolyForm Noncommercial License 1.0.0](https://github.com/CM-Hari/elsecove/blob/main/LICENSE). Commercial use needs permission.
+This version was under the PolyForm Noncommercial License 1.0.0.

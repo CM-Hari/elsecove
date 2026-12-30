@@ -58,7 +58,7 @@ It is built on a Mac or on Linux with Rust and [llvm-mingw](https://github.com/m
 ./pack-windows
 ```
 
-This makes `dist/elsecove-0.1.1-windows-x64.zip`. [Decision 4](docs/decisions/0004-webview2-on-windows.md) says why it uses WebView2 and does SSH by itself.
+This makes `dist/elsecove-0.1.2-windows-x64.zip`. [Decision 4](docs/decisions/0004-webview2-on-windows.md) says why it uses WebView2 and does SSH by itself.
 
 ## What a change should keep
 
@@ -103,11 +103,11 @@ For something large, open an issue first. [docs/decisions](docs/decisions) holds
 
 ## Your change and the licence
 
-The app is under the [PolyForm Noncommercial License](LICENSE): free for noncommercial use, and commercial use needs permission from the maintainers. By sending a change you say three things:
+The app is under the [GNU General Public License, version 3](LICENSE). By sending a change you say three things:
 
 - You wrote it, or you may pass it on.
 - It may be published under this licence.
-- The maintainers may also use it under other licences, including commercial ones, for example in a paid product.
+- The owner of Elsecove, who is named in [NOTICE](NOTICE), may also use it, change it and pass it on under other licences, including commercial ones, for example in a closed and paid product. This permission counts everywhere, lasts as long as the copyright, costs nothing, covers patents you hold on the change, cannot be taken back, and can be handed on to others.
 
 You keep the copyright of your work. If you do not agree, please open an issue with your idea instead.
 
