@@ -1,6 +1,6 @@
 # Decisions from the original app
 
-The Electron version, which came first, wrote down 13 decisions. They are kept here word for word, because most of them still explain why things look and work as they do. Only the links were changed. File names in them, such as `app/main.mjs`, and what they call "tested here" belong to that version.
+The Electron version, which came first, wrote down 13 decisions. They are kept here word for word, because most of them still explain why things look and work as they do. Only the links were changed, and one word about the licence, which is a different one now. File names in them, such as `app/main.mjs`, and what they call "tested here" belong to that version.
 
 | Decision | In the Rust version |
 |---|---|

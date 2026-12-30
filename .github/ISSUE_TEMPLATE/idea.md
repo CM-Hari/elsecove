@@ -1,7 +1,7 @@
 ---
 name: An idea
 about: Something that is missing or could work better
-labels: idea
+labels: enhancement
 ---
 
 **What are you trying to do?**

@@ -14,7 +14,7 @@ Debugging an app should not need a second window. The request was for something 
 ## What mattered
 
 - Everything developers know from Chrome should work.
-- Little to maintain. This is a small open-source project.
+- Little to maintain. This is a small project.
 - Websites and AI tools must gain nothing from it.
 
 ## Options

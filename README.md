@@ -11,15 +11,15 @@
 [![Rust 1.95 or later](https://img.shields.io/badge/Rust-1.95%2B-0b5fa8?logo=rust&logoColor=white)](Cargo.toml)
 [![Licence: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-0b5fa8)](#licence)
 
-[User guide](docs/guide.md) | [Security](SECURITY.md) | [Contributing](CONTRIBUTING.md) | [Decisions](docs/decisions) | [What is missing](TODO.md)
+**[elsecove.com](https://elsecove.com)** | [User guide](docs/guide.md) | [Security](SECURITY.md) | [Contributing](CONTRIBUTING.md) | [Decisions](docs/decisions) | [What is missing](TODO.md)
 
 </div>
 
-![Elsecove showing localhost:3000 of a server, with the same page on a phone beside it](docs/pictures/app.png)
+![Typing localhost:3000 in Elsecove opens a lamp shop that runs on the server. A click on the phone button shows the same page on an iPhone Duo](docs/pictures/open.gif)
 
-Pick a server, type `localhost:3000`, and you see the app running **on that server**. There are no ports to forward and nothing to install there: Elsecove uses the SSH config and keys you already have. In that server's space, public websites load through it too, so they see its address, not yours.
+Pick a server, type `localhost:3000`, and the app running **on that server** opens. Elsecove uses the SSH config and keys you already have, so you forward no ports and install nothing on the server. Public websites in that server's space load through it too, and see its address instead of yours.
 
-The app is written in Rust and ships no browser engine: pages are drawn by the engine of your system. The finished app is about 7 MB on a Mac and 10 MB on Windows.
+The app is written in Rust. It has no browser engine of its own and uses the one in your system, so it takes up about 7 MB on a Mac, 8 MB on Linux and 10 MB on Windows.
 
 > [!NOTE]
 > This is an early version. [TODO.md](TODO.md) says what was seen working and what is missing. It began as an Electron app, which these documents call "the original". [docs/differences.md](docs/differences.md) says what has changed since.
@@ -29,19 +29,31 @@ The app is written in Rust and ships no browser engine: pages are drawn by the e
 - A space for each server, with its own colour, tabs, logins and cookies, so two servers' `localhost:3000` never mix
 - A start page that lists the apps running on the machine and how busy it is
 - Developer tools, and a terminal on the server over the login you already have
-- A list of the requests your pages made, and any of them again as an editable cURL request
+- A list of the requests your pages made, which you can edit and send again
 - 35 phones and tablets beside your page, foldables included
-- Comments on any part of a page, which your AI tool reads and works through
+- Comments on any part of a page, for your AI tool to work through
 
-The [user guide](docs/guide.md) explains each of them, with the shortcuts.
+The [user guide](docs/guide.md) explains each of them and lists the shortcuts.
 
-## Point at it, and your AI tool changes the code
+## Comment on a page, and your AI tool changes the code
 
-![A button is selected on the page, with a card beside it to try changes and write a comment](docs/pictures/select-ui.png)
+![A click selects the Add to bag button. A card opens where a comment is typed, and the button turns round and red on the page](docs/pictures/select-ui.gif)
 
 Press `⌥⌘C` (`Ctrl+Alt+C` on Linux and Windows), click anything on a page and write what should change. You can try a new text, colour, size or spacing on the live page first. Then tell Claude Code, Codex, Cursor or any other tool that speaks MCP: *"do my Elsecove comments"*. It reads them, changes the code and marks each one **needs a check**. Only you can mark one done.
 
 Elsecove has no AI of its own and stores no API keys. It asks you before it lets a tool in, before a tool opens a new port, and before it goes to a new website. [How to connect one](docs/guide.md#with-ai-tools)
+
+## See the page on a phone
+
+![The lamp shop on an iPhone Duo that unfolds and goes dark, then on a Pixel 11 Pro, a Galaxy Z Flip and an iPad mini](docs/pictures/phones.gif)
+
+Press `⇧⌘M` (`Ctrl+Shift+M` on Linux and Windows) and the page also opens on a phone, in a window of its own. Pick one of 35 phones and tablets, and the page is as wide and as tall as on that device, with the camera, the rounded corners and the browser's own bars. Fold it, rotate it, switch it to dark mode or bring up its keyboard. It does not replace a last check on a real phone: [what stays different](docs/devices.md#what-stays-different-from-a-real-phone).
+
+## Edit a request and send it again
+
+![A click on Add to bag appears as a request in Connections. It is opened with Custom cURL, the quantity is changed from 1 to 3, and the new response shows a total of 435](docs/pictures/curl.gif)
+
+Connections lists every request your pages made. Click one and press **Custom cURL**, and it opens with its address, headers, cookies and payload filled in. Change what you like, press **Send**, and the response appears next to it. In a server's space the request goes out from the server, so `localhost` is the server's.
 
 ## Where it runs
 
@@ -100,11 +112,11 @@ flowchart TB
     server --> web["Public websites"]
 ```
 
-There is one crate for each job, and only the one that talks to the system, `engine`, may contain unsafe code. The screens are HTML, CSS and JavaScript, and every decision behind them is made in Rust. Many tests compare a function's answers with answers saved from the original app. [CONTRIBUTING.md](CONTRIBUTING.md#where-things-are) has the map.
+There is one crate for each job, and only the one that talks to the system, `engine`, may contain unsafe code. The screens are HTML, CSS and JavaScript, and every decision behind them is made in Rust. Many tests compare the app's answers with ones saved from the original. [CONTRIBUTING.md](CONTRIBUTING.md#where-things-are) has the map.
 
 ## Safety
 
-Browsing from inside a server's network is powerful, so Elsecove limits it:
+A page you open through a server could reach that server's network, so Elsecove sets limits:
 
 - Public pages cannot reach `localhost`, on the server or on your own computer. Your own apps and public sites use separate profiles.
 - Private network addresses and cloud credential addresses are always refused on a server.
@@ -134,8 +146,8 @@ Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING
 
 The code is open to read, change and share, but **not for commercial use**. It is under the [PolyForm Noncommercial License 1.0.0](LICENSE).
 
-- **Free:** any noncommercial use, such as hobby projects, study and research. Charities, schools, public research and government offices may use it too.
-- **Not allowed without permission:** any commercial use. That includes selling the app or a changed copy, putting its code into a product or service, and using it for paid work.
-- **For commercial use, ask first.** Open an issue called "Commercial licence" and say what you want to do.
+Any noncommercial use is free, such as hobby projects, study and research. Charities, schools, public research and government offices may use it too.
+
+Any commercial use needs permission first. That includes selling the app or a changed copy, putting its code into a product or service, and using it for paid work. To ask, open an issue called "Commercial licence" and say what you want to do.
 
 This is called "source available". It is not an open-source licence, because those have to allow commercial use. This is a short version, and only the text of the licence counts. [NOTICE](NOTICE) lists the work of others in the app, which keeps its own licences. Every finished app has their texts inside.
