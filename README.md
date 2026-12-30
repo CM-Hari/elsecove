@@ -80,7 +80,7 @@ Download the file for your system from the [latest release](https://github.com/C
 > [!IMPORTANT]
 > The app is not signed by a developer that Apple or Microsoft knows, so both systems warn you the first time. The release has a file `SHA256SUMS` to compare your download with.
 
-- **On a Mac**, unpack the file and move Elsecove to your Applications folder. The first time, macOS refuses to open it. Open **System Settings**, then **Privacy & Security**, scroll down and click **Open Anyway**.
+- **On a Mac**, unpack the file and move Elsecove to your Applications folder. The first time, macOS says that Elsecove was not opened. Click **Done**, not the button that deletes it. Then open **System Settings**, go to **Privacy & Security**, scroll down and click **Open Anyway**.
 - **On Ubuntu**, install the package with `sudo apt install ./elsecove_0.1.1_amd64.deb`. Ubuntu lets only programs that it knows by name shut websites into a sandbox, and the package brings that permission. Without it the app says so and closes.
 - **On another Linux**, unpack the archive in `/usr/local` or in `~/.local`. You need `ssh`, GTK and WebKitGTK from your distribution, see [where it runs](#where-it-runs).
 - **On Windows**, unpack the archive, keep the files together and open `Elsecove.exe`.
