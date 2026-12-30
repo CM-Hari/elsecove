@@ -58,7 +58,7 @@ It is built on a Mac or on Linux with Rust and [llvm-mingw](https://github.com/m
 ./pack-windows
 ```
 
-This makes `dist/elsecove-0.1.0-windows-x64.zip`. [Decision 4](docs/decisions/0004-webview2-on-windows.md) says why it uses WebView2 and does SSH by itself.
+This makes `dist/elsecove-0.1.1-windows-x64.zip`. [Decision 4](docs/decisions/0004-webview2-on-windows.md) says why it uses WebView2 and does SSH by itself.
 
 ## What a change should keep
 
@@ -70,6 +70,7 @@ This makes `dist/elsecove-0.1.0-windows-x64.zip`. [Decision 4](docs/decisions/00
 - **Few dependencies.** Think twice before you add one, and look at its licence. After any change to `Cargo.lock`, run `node docs/licences/make.mjs`: it collects the licence texts that go into the finished apps.
 - **Plain words.** Texts in the app are short and say what happens.
 - **The name in one place:** `[workspace.metadata.product]` in `Cargo.toml`.
+- **The icon in all its forms:** the pictures in `icon/`. After a change for the Mac, run `icon/make-mac` with Xcode.
 
 ## Before you send it
 

@@ -1,5 +1,11 @@
 # Changes
 
+## 0.1.1 (30 December 2026)
+
+Elsecove has a new logo and a new app icon: a hand-cut "e:" with a red and a blue dot. The blue icon with the address bar is gone, on the Mac, on Linux and on Windows. A Mac that shows dark or tinted icons gets a version of its own.
+
+Nothing else in the app has changed since 0.1.0.
+
 ## 0.1.0 (29 December 2026)
 
 The first release: a light browser for developers whose apps run on a remote server. Pick a server from your SSH config, type `localhost:3000`, and you see the app running on that server.

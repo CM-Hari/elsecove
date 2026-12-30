@@ -5,6 +5,7 @@
 *.webp binary
 *.ico binary
 *.icns binary
+*.car binary
 
 # Not counted as this project's own code, and folded in reviews.
 screens/xterm/** linguist-vendored

@@ -15,12 +15,12 @@ export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$here=. --remap-path-prefix
 [ -n "$program" ] || { "$here/dev" build -p app --release; program="${CARGO_TARGET_DIR:-$here/target}/release/app"; }
 app="$out/$name.app"; new="$out/.$name.new"
 rm -rf "$new"; mkdir -p "$new/Contents/MacOS" "$new/Contents/Resources"
-cp "$program" "$new/Contents/MacOS/$name"; cp "$here/icon/icon.icns" "$new/Contents/Resources/icon.icns"
+cp "$program" "$new/Contents/MacOS/$name"; cp "$here/icon/icon.icns" "$here/icon/Assets.car" "$new/Contents/Resources/"
 texts="$new/Contents/Resources/licences"; mkdir "$texts"
 cp "$here/LICENSE" "$here/NOTICE" "$here/docs/licences/crates.txt" "$texts/"; cp "$here/screens/xterm/LICENSE" "$texts/xterm.txt"
 plist="$new/Contents/Info.plist"; put() { /usr/libexec/PlistBuddy -c "Add :$1 $2 $3" "$plist" > /dev/null; }
 put CFBundleName string "$name"; put CFBundleDisplayName string "$name"; put CFBundleExecutable string "$name"; put CFBundleIdentifier string "$id"
-put CFBundleIconFile string icon; put CFBundlePackageType string APPL; put CFBundleShortVersionString string "$version"; put CFBundleVersion string "$version"
+put CFBundleIconFile string icon; put CFBundleIconName string Elsecove; put CFBundlePackageType string APPL; put CFBundleShortVersionString string "$version"; put CFBundleVersion string "$version"
 put LSMinimumSystemVersion string 14.0; put LSApplicationCategoryType string public.app-category.developer-tools; put NSHighResolutionCapable bool true
 # Without this WebKit refuses every plain http page, and with it localhost.
 put NSAppTransportSecurity dict ""; put NSAppTransportSecurity:NSAllowsArbitraryLoads bool true

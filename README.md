@@ -1,15 +1,18 @@
 <div align="center">
 
-<img src="icon/icon.png" width="96" alt="">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/pictures/logo-dark.svg">
+  <img src="docs/pictures/logo.svg" width="300" alt="">
+</picture>
 
 # Elsecove
 
 **A light browser for developers whose apps run on a remote server.**
 
-[![Status: early version](https://img.shields.io/badge/status-early%20version-0b5fa8)](TODO.md)
-[![Runs on macOS, Linux and Windows](https://img.shields.io/badge/runs%20on-macOS%20%7C%20Linux%20%7C%20Windows-0b5fa8)](#where-it-runs)
-[![Rust 1.95 or later](https://img.shields.io/badge/Rust-1.95%2B-0b5fa8?logo=rust&logoColor=white)](Cargo.toml)
-[![Licence: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-0b5fa8)](#licence)
+[![Status: early version](https://img.shields.io/badge/status-early%20version-1F43E0)](TODO.md)
+[![Runs on macOS, Linux and Windows](https://img.shields.io/badge/runs%20on-macOS%20%7C%20Linux%20%7C%20Windows-1F43E0)](#where-it-runs)
+[![Rust 1.95 or later](https://img.shields.io/badge/Rust-1.95%2B-1F43E0?logo=rust&logoColor=white)](Cargo.toml)
+[![Licence: PolyForm Noncommercial 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Noncommercial%201.0.0-1F43E0)](#licence)
 
 **[elsecove.com](https://elsecove.com)** | [User guide](docs/guide.md) | [Security](SECURITY.md) | [Contributing](CONTRIBUTING.md) | [Decisions](docs/decisions) | [What is missing](TODO.md)
 
@@ -69,16 +72,16 @@ Download the file for your system from the [latest release](https://github.com/C
 
 | System | File |
 |---|---|
-| Mac with Apple silicon | `elsecove-0.1.0-mac-arm64.zip` |
-| Ubuntu 24.04 | `elsecove_0.1.0_amd64.deb` |
-| Another Linux on x86-64 | `elsecove-0.1.0-linux-x86_64.tar.gz` |
-| Windows 11 | `elsecove-0.1.0-windows-x64.zip` |
+| Mac with Apple silicon | `elsecove-0.1.1-mac-arm64.zip` |
+| Ubuntu 24.04 | `elsecove_0.1.1_amd64.deb` |
+| Another Linux on x86-64 | `elsecove-0.1.1-linux-x86_64.tar.gz` |
+| Windows 11 | `elsecove-0.1.1-windows-x64.zip` |
 
 > [!IMPORTANT]
 > The app is not signed by a developer that Apple or Microsoft knows, so both systems warn you the first time. The release has a file `SHA256SUMS` to compare your download with.
 
 - **On a Mac**, unpack the file and move Elsecove to your Applications folder. The first time, macOS refuses to open it. Open **System Settings**, then **Privacy & Security**, scroll down and click **Open Anyway**.
-- **On Ubuntu**, install the package with `sudo apt install ./elsecove_0.1.0_amd64.deb`. Ubuntu lets only programs that it knows by name shut websites into a sandbox, and the package brings that permission. Without it the app says so and closes.
+- **On Ubuntu**, install the package with `sudo apt install ./elsecove_0.1.1_amd64.deb`. Ubuntu lets only programs that it knows by name shut websites into a sandbox, and the package brings that permission. Without it the app says so and closes.
 - **On another Linux**, unpack the archive in `/usr/local` or in `~/.local`. You need `ssh`, GTK and WebKitGTK from your distribution, see [where it runs](#where-it-runs).
 - **On Windows**, unpack the archive, keep the files together and open `Elsecove.exe`.
 

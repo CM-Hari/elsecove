@@ -1,0 +1,15 @@
+#!/bin/bash
+# Makes Assets.car, the Mac icon with a light, a dark and a tinted version, from Elsecove.icon and icon.icns. Needs Xcode 26 or later, and only after the icon has changed.
+# Without it, a Mac that shows dark icons turns the paper black and leaves the black letter on it.
+set -euo pipefail
+here=$(cd "$(dirname "$0")" && pwd); new=$(mktemp -d); trap 'rm -rf "$new"' EXIT; set="$new/Flat.xcassets/Elsecove.appiconset"
+mkdir -p "$set" "$new/icon" "$new/flat"; iconutil -c iconset "$here/icon.icns" -o "$new/all.iconset"; cp "$new/all.iconset/"*.png "$set/"
+{ echo '{"info":{"author":"xcode","version":1},"images":['; comma=
+  for size in 16 32 128 256 512; do for scale in 1 2; do
+    file="icon_${size}x$size$([ $scale = 1 ] || echo @2x).png"; echo "$comma{\"idiom\":\"mac\",\"size\":\"${size}x$size\",\"scale\":\"${scale}x\",\"filename\":\"$file\"}"; comma=,
+  done; done; echo ']}'; } > "$set/Contents.json"
+compile() { xcrun actool "$1" --compile "$2" --app-icon Elsecove --output-partial-info-plist "$new/part.plist" --platform macosx --minimum-deployment-target 14.0 --optimization space --target-device mac > "$new/log" || { cat "$new/log" >&2; exit 1; }; }
+compile "$here/Elsecove.icon" "$new/icon"; compile "$new/Flat.xcassets" "$new/flat"
+# Xcode adds pictures for older systems, over 1 MB of them, because it draws a soft edge on them. The flat ones take a tenth of that.
+clang -fobjc-arc -framework Foundation "$here/flat.m" -o "$new/swap"; "$new/swap" "$new/icon/Assets.car" "$new/flat/Assets.car"
+cp "$new/icon/Assets.car" "$here/Assets.car"; ls -l "$here/Assets.car"
