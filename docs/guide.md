@@ -8,6 +8,7 @@ Everything Elsecove can do, and how. For what it is and how to start it, see the
 
 Tabs live in a sidebar, grouped into **spaces**. Elsecove always starts on this computer and connects to nothing by itself. Every server you open gets a space of its own, with its own colour, tabs, logins and cookies, so two servers' `localhost:3000` never mix.
 
+- **The first start.** A new install opens with a short film, on the Mac over your whole screen, and four steps: where your app runs, which app to open, three keys to try, and your AI tool. To see it again, choose **Welcome to Elsecove** in the Elsecove menu.
 - **Search or go anywhere.** Press `⌘T` and type: words search the web, `3000` or `localhost:3000/admin` opens your app, and an address opens the site. The same box finds open tabs, running apps and pages you have visited.
 - **Open a server** from the **Servers** window (`⌘K`, or the rack button at the bottom of the sidebar). It lists the servers in your SSH config, or you can type `user@host`. A server's dot is filled when you are connected and hollow when you are not. You stay on your page until the server answers. If SSH needs a password, a code or a fingerprint check, Elsecove asks.
 - **Make a new space** with **+** at the bottom of the sidebar, or `⌘N`. It is on this computer, connects to nothing, and has its own name, colour, tabs and history. Spaces on this computer share logins, so you sign in to a site once.

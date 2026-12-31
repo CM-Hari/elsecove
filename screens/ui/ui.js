@@ -9,6 +9,7 @@ import { startNotes } from './notes.js';
 import { startPick } from './pick.js';
 import { startServers } from './servers.js';
 import { startSide } from './side.js';
+import { startWelcome } from './welcome.js';
 
 const GAP = 8, BAR = 44, STRIP = 56, TOP = 48, HEAD = 40, GLIDE = 260; // must match app/main.mjs
 const body = document.body.classList, root = document.documentElement.style;
@@ -23,10 +24,11 @@ const side = startSide({ openCommand, openServers: servers.open, openTools: tool
 
 const net = startNet(), dock = startDock({ panes: { net, notes: startNotes({ openTools: () => tools.open() }) } });
 const pick = startPick({ before: () => { command.shut({ stay: true }); servers.shut({ stay: true }); tools.shut({ stay: true }); } });
+const welcome = startWelcome({ state: () => state });
 
 window.bridge.onState(s => { const old = state; state = s; draw(old); });
 window.bridge.onEvent((name, data) => {
-  if (name === 'servers') servers.open(); else if (name === 'tools') tools.open();
+  if (name === 'key') welcome.key(data); else if (name === 'servers') servers.open(); else if (name === 'tools') tools.open();
   else if (name === 'command') { servers.shut({ stay: true }); tools.shut({ stay: true }); if (command.isOpen()) command.shut(); else { act('raise', true); command.opened(data); } } // said again, because the word about closing may arrive after a quick second press
   else if (name === 'picked') pick.open(data); else if (name === 'traced') pick.traced(data); else if (name === 'unpick') pick.shut();
   else if (name === 'curl') { net.curl(data); if (state) dock.draw(state); } else if (name === 'toast') side.toast(data); else if (name === 'look') { servers.shut(); tools.shut(); if (command.isOpen()) command.shut(); side.openLook(data); }
@@ -51,7 +53,7 @@ function draw(old) {
   if (find) { if (document.activeElement !== finder) finder.value = find.text; $('#find span').textContent = !find.text ? '' : find.of ? `${find.at} of ${find.of}` : find.of === 0 ? 'No matches' : ''; }
   root.setProperty('--w', s.width + 'px'); root.setProperty('--bar', bar || find || s.pick ? BAR + GAP + 'px' : '0px');
   const low = s.dock.side === 'bottom'; root.setProperty('--dock', s.dock.size + 'px'); root.setProperty('--below', s.dock.open && low ? s.dock.size + 'px' : '0px'); root.setProperty('--beside', s.dock.open && !low ? s.dock.size + GAP + 'px' : '0px'); body.toggle('paned', s.dock.live);
-  hole(); side.draw(s); dock.draw(s); home.draw(); servers.draw(); tools.draw(); drawAsk(s.ask);
+  hole(); side.draw(s); dock.draw(s); home.draw(); servers.draw(); tools.draw(); welcome.draw(old); document.documentElement.classList.remove('welcoming'); drawAsk(s.ask);
 }
 
 // The page sits under the interface whenever the command bar or a dialog is open, so the coloured frame needs a page-shaped hole in it.

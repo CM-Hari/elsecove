@@ -10,6 +10,7 @@ use std::{
 
 const STYLE: &str = "
 window.engine-main { background-color: GROUND; }
+window.engine-main.engine-night { background-color: #0a0909; }
 window.engine-main.csd { border-radius: 12px; }
 window.engine-main.csd.maximized, window.engine-main.csd.fullscreen, window.engine-main.csd.tiled { border-radius: 0; }
 window.engine-main > .engine-stage { border-radius: 12px; }
@@ -241,6 +242,15 @@ impl Window {
 
     pub fn set_title(&self, text: &str) {
         self.win.set_title(Some(text));
+    }
+
+    /// Black behind everything, while the welcome lies over it.
+    pub fn night(&self, yes: bool) {
+        if yes {
+            self.win.add_css_class("engine-night");
+        } else {
+            self.win.remove_css_class("engine-night");
+        }
     }
 
     pub fn show_buttons(&self, yes: bool) {

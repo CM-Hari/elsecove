@@ -78,16 +78,16 @@ Download the file for your system from the [latest release](https://github.com/C
 
 | System | File |
 |---|---|
-| Mac with Apple silicon | `elsecove-0.1.2-mac-arm64.zip` |
-| Ubuntu 24.04 | `elsecove_0.1.2_amd64.deb` |
-| Another Linux on x86-64 | `elsecove-0.1.2-linux-x86_64.tar.gz` |
-| Windows 11 | `elsecove-0.1.2-windows-x64.zip` |
+| Mac with Apple silicon | `elsecove-0.1.3-mac-arm64.zip` |
+| Ubuntu 24.04 | `elsecove_0.1.3_amd64.deb` |
+| Another Linux on x86-64 | `elsecove-0.1.3-linux-x86_64.tar.gz` |
+| Windows 11 | `elsecove-0.1.3-windows-x64.zip` |
 
 > [!IMPORTANT]
 > The app is not signed by a developer that Apple or Microsoft knows, so both systems warn you the first time. The release has a file `SHA256SUMS` to compare your download with.
 
 - **On a Mac**, unpack the file and move Elsecove to your Applications folder. The first time, macOS says that Elsecove was not opened. Click **Done**, not the button that deletes it. Then open **System Settings**, go to **Privacy & Security**, scroll down and click **Open Anyway**.
-- **On Ubuntu**, install the package with `sudo apt install ./elsecove_0.1.2_amd64.deb`. Ubuntu lets only programs that it knows by name shut websites into a sandbox, and the package brings that permission. Without it the app says so and closes.
+- **On Ubuntu**, install the package with `sudo apt install ./elsecove_0.1.3_amd64.deb`. Ubuntu lets only programs that it knows by name shut websites into a sandbox, and the package brings that permission. Without it the app says so and closes.
 - **On another Linux**, unpack the archive in `/usr/local` or in `~/.local`. You need `ssh`, GTK and WebKitGTK from your distribution, see [where it runs](#where-it-runs).
 - **On Windows**, unpack the archive, keep the files together and open `Elsecove.exe`.
 

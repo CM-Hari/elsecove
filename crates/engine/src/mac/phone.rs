@@ -91,6 +91,12 @@ define_class!(
         fn constrain(&self, frame: CGRect, _: Option<&NSScreen>) -> CGRect {
             frame
         }
+
+        // Without a title bar it would not be given the keyboard.
+        #[unsafe(method(canBecomeKeyWindow))]
+        fn keys(&self) -> bool {
+            true
+        }
     }
 );
 
@@ -104,6 +110,22 @@ impl Window {
         win.setOpaque(false);
         win.setHasShadow(false);
         Self::dressed(main, win, look, heard, false)
+    }
+
+    /// A see-through window as large as the whole screen that another one is on.
+    pub fn veil(main: Main, title: &str, heard: Rc<dyn Fn(Happened)>, on: &Window) -> Self {
+        let area = on.win.screen().or_else(|| NSScreen::mainScreen(main)).map_or(on.win.frame(), |s| s.frame());
+        let win: Retained<Glass> =
+            unsafe { msg_send![Glass::alloc(main), initWithContentRect: area, styleMask: NSWindowStyleMask::Borderless, backing: 2usize, defer: false] };
+        let win = win.into_super();
+        win.setOpaque(false);
+        win.setHasShadow(false);
+        Self::dressed(main, win, &Look { title, width: area.size.width, height: area.size.height, least: (0., 0.), buttons: (0., 0.) }, heard, false)
+    }
+
+    /// In front of everything, the menu bar and the Dock too, or where any window is.
+    pub fn topmost(&self, yes: bool) {
+        self.win.setLevel(if yes { 25 } else { 0 });
     }
 
     pub fn bounds(&self, main: Main) -> Place {

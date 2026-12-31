@@ -19,6 +19,12 @@ pub fn file(host: &str, path: &str) -> Option<File> {
     })
 }
 
+/// The page of the app's window as a new install gets it: black from its first moment, so that nothing is seen before the welcome.
+pub fn at_night(page: File) -> File {
+    let text = String::from_utf8_lossy(&page.bytes).replacen("<html ", "<html class=\"welcoming\" ", 1);
+    File { kind: page.kind, bytes: Cow::Owned(text.into_bytes()) }
+}
+
 /// The signs on a Mac's keys. Elsewhere the keys have names, and another order.
 pub fn signs(text: &str) -> String {
     if cfg!(target_os = "macos") { text.into() } else { named(text) }
@@ -107,10 +113,26 @@ mod tests {
     }
 
     #[test]
+    fn a_new_install_starts_in_the_dark() {
+        let page = file("ui", "index.html").unwrap();
+        let text = String::from_utf8(at_night(page).bytes.into_owned()).unwrap();
+        assert!(text.contains("<html class=\"welcoming\" lang="));
+        for (name, word) in [("welcome.css", "html.welcoming"), ("ui.js", "classList.remove('welcoming')")] {
+            assert!(String::from_utf8_lossy(&file("ui", name).unwrap().bytes).contains(word), "{name}");
+        }
+    }
+
+    #[test]
     fn has_every_page_and_nothing_else() {
-        for (host, path) in
-            [("ui", "index.html"), ("ui", "tell.mjs"), ("term", "xterm.mjs"), ("device", "devices.mjs"), ("device", "glass.webp"), ("ui", "brand.mjs")]
-        {
+        for (host, path) in [
+            ("ui", "index.html"),
+            ("ui", "tell.mjs"),
+            ("term", "xterm.mjs"),
+            ("device", "devices.mjs"),
+            ("device", "glass.webp"),
+            ("film", "film.js"),
+            ("ui", "brand.mjs"),
+        ] {
             assert!(file(host, path).is_some(), "{host}/{path}");
         }
         assert!(file("device", "guest.cjs").is_none() && file("ui", "../Cargo.toml").is_none());

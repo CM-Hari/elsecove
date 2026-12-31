@@ -7,6 +7,7 @@ mod ai;
 mod app;
 mod curl;
 mod facts;
+mod film;
 mod history;
 mod menu;
 mod notes;

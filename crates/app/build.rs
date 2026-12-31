@@ -30,7 +30,7 @@ fn main() {
         writeln!(list, "({key:?}, {kind:?}, include_bytes!({:?})),", file.display().to_string()).unwrap();
     };
     let screens = root.join("screens");
-    for host in ["ui", "term", "device"] {
+    for host in ["ui", "term", "device", "film"] {
         for entry in fs::read_dir(screens.join(host)).unwrap() {
             let file = entry.unwrap().path();
             add(format!("{host}/{}", file.file_name().unwrap().to_str().unwrap()), &file);
@@ -43,6 +43,9 @@ fn main() {
         add(format!("device/{name}"), &screens.join("shared").join(name));
     }
     add("device/dom.js".into(), &screens.join("ui/dom.js"));
+    for name in ["dom.js", "film.js", "welcome.css"] {
+        add(format!("film/{name}"), &screens.join("ui").join(name));
+    }
     for name in ["xterm.css", "xterm.mjs", "addon-fit.mjs", "addon-web-links.mjs"] {
         add(format!("term/{name}"), &screens.join("xterm").join(name));
     }

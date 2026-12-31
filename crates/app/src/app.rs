@@ -6,6 +6,7 @@ use crate::{
     addon::{AddOn, Extra},
     ai::{Ai, Mark},
     facts::{Known, Rhythm},
+    film::Film,
     history::{self, History},
     notes::Notes,
     own::Mine,
@@ -173,6 +174,9 @@ pub struct App {
     pub passing: bool,
     pub next: u32,
     pub raised: bool,
+    /// The welcome is open, and the keys of the menu bar belong to it.
+    pub welcoming: bool,
+    pub film: Option<Film>,
     pub full: bool,
     /// The screens are there and listening.
     pub ready: bool,
@@ -220,12 +224,16 @@ impl App {
         let extra = add_on.and_then(Extra::new);
         let look = Look { title: screens::NAME, width: 1320., height: 860., least: (760., 500.), buttons: (18., 18.) };
         let window = Window::new(main, &look, Rc::new(|what| on_app(|a| a.happened(what))));
+        let store = Store::open(folder);
+        let welcoming = show && store.now.welcome;
+        #[cfg(not(target_os = "macos"))]
+        window.night(welcoming);
         let ui = View::own(
             main,
             Own {
                 host: "ui",
                 script: Cow::Owned(screens::script("ui")),
-                files: Rc::new(|path| screens::file("ui", path)),
+                files: Rc::new(move |path| screens::file("ui", path).map(|f| if welcoming && path == "index.html" { screens::at_night(f) } else { f })),
                 beside: extra.as_ref().map(Extra::pictures),
                 frame: None,
                 heard: Rc::new(heard),
@@ -236,7 +244,9 @@ impl App {
             main,
             window,
             ui,
-            store: Store::open(folder),
+            welcoming,
+            film: None,
+            store,
             history: History::open(folder),
             notes: Notes::open(folder),
             ai: Ai::default(),
@@ -303,7 +313,9 @@ impl App {
         crate::menu::set(main, app.extra.as_ref().map(|x| &x.about));
         engine::on_quitting(main, || with(App::may_end).unwrap_or(true));
         if show {
-            app.window.show();
+            if !(app.welcoming && app.play()) {
+                app.window.show();
+            }
         } else {
             app.ui.awake(true);
             app.window.show_aside();
@@ -641,6 +653,7 @@ impl App {
     /// The last thing that happens, however the app is ended.
     fn end(&mut self) {
         self.end_extra();
+        self.film = None;
         self.phones.clear();
         self.keep();
         self.history.flush();
@@ -907,7 +920,7 @@ impl App {
                 "error": self.servers.get(&self.space).map_or("", |s| &s.error), "apps": known.and_then(|k| k.apps.as_ref()), "appsError": known.map_or("", |k| &k.apps_error), "health": known.and_then(|k| k.health.as_ref()),
                 "route": self.route(),
             },
-            "exit": { "name": s.exit, "up": self.status_of(&s.exit) == "up" && !s.exit.is_empty() }, "ask": self.asks.first().map(Asked::state), "prompt": self.prompted(),
+            "exit": { "name": s.exit, "up": self.status_of(&s.exit) == "up" && !s.exit.is_empty() }, "ask": self.asks.first().map(Asked::state), "prompt": self.prompted(), "welcome": self.welcome(),
         })
     }
 
@@ -945,6 +958,25 @@ impl App {
                     self.focus();
                 }
             }
+            "welcome" => {
+                if self.phone_in_front().is_some() {
+                    self.bring(None);
+                }
+                self.welcoming = true;
+                // A test says so when it wants the film, which would cover the screen.
+                if !self.passing || text == "over" {
+                    self.play();
+                }
+                self.push();
+            }
+            "welcomed" => {
+                (self.welcoming, self.store.now.welcome) = (false, false);
+                #[cfg(not(target_os = "macos"))]
+                self.window.night(false);
+                self.keep();
+                self.push();
+            }
+            "shown" => self.film_may_go(),
             "drag" => self.window.drag(self.main),
             "zoom" => self.window.zoom(),
             "trouble" => eprintln!("The screens report: {text}"),
@@ -1208,6 +1240,7 @@ impl App {
         match which {
             "page" => self.tabs[self.current()?].view.as_ref(),
             "phone" => self.phone_page(),
+            "film" => self.film.as_ref().map(|f| &f.view),
             _ => Some(&self.ui),
         }
     }

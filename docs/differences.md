@@ -64,6 +64,7 @@ It was tried on 28 December 2026 on Windows 11 for Arm, in a virtual machine wit
 
 - For a page on `localhost`, the original's address bar shows the word "null" after the address. That was a mistake and is gone here.
 - The back arrow of a phone is grey until there is a page to go back to. In the original it always leads back to an empty page.
+- A new install starts with a welcome. On the Mac its film has a window of its own over the whole screen; on Linux and Windows it plays in the app's window. The original opens its start page straight away.
 - An add-on is built into the app instead of being loaded from a folder. So a finished app never runs code that it finds on the disk.
 
 ## Smaller things

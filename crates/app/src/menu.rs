@@ -9,10 +9,12 @@ use serde_json::{Value, json};
 
 /// Half a step of Chromium's zoom level.
 const STEP: f64 = 1.095_445_115_010_332_2;
+/// The only item that still does what it says while the welcome is open.
+const QUIT: &str = "cmd+q";
 
 fn call(label: &str, key: &'static str, f: impl Fn(&mut App) + 'static) -> Item {
     Item::call(label, key, move || {
-        with(|a| f(a));
+        with(|a| if a.welcoming && key != QUIT { a.tell("key", &json!(key)) } else { f(a) });
     })
 }
 
@@ -76,6 +78,7 @@ pub fn set(main: Main, add_on: Option<&About>) {
                 NAME,
                 vec![
                     Item::role(&format!("About {NAME}"), Role::About),
+                    act(&format!("Welcome to {NAME}"), "", "welcome", none()),
                     line(),
                     Item::services(),
                     line(),
@@ -83,7 +86,7 @@ pub fn set(main: Main, add_on: Option<&About>) {
                     Item::role("Hide Others", Role::HideOthers),
                     Item::role("Show All", Role::ShowAll),
                     line(),
-                    call(&format!("Quit {NAME}"), "cmd+q", App::leave),
+                    call(&format!("Quit {NAME}"), QUIT, App::leave),
                 ],
             ),
             Item::open(

@@ -58,7 +58,7 @@ It is built on a Mac or on Linux with Rust and [llvm-mingw](https://github.com/m
 ./pack-windows
 ```
 
-This makes `dist/elsecove-0.1.2-windows-x64.zip`. [Decision 4](docs/decisions/0004-webview2-on-windows.md) says why it uses WebView2 and does SSH by itself.
+This makes `dist/elsecove-0.1.3-windows-x64.zip`. [Decision 4](docs/decisions/0004-webview2-on-windows.md) says why it uses WebView2 and does SSH by itself.
 
 ## What a change should keep
 
@@ -80,7 +80,7 @@ This makes `dist/elsecove-0.1.2-windows-x64.zip`. [Decision 4](docs/decisions/00
 ./dev test
 ```
 
-If you changed the AI connection, the add-on, the engine or what opens over a page, run the app itself too. The five tests need a folder that does not exist yet, and none touches a real server. On a Mac you see no window. On Linux they need a screen, which can be a hidden one (`xvfb-run`):
+If you changed the AI connection, the add-on, the engine, the welcome or what opens over a page, run the app itself too. The six tests need a folder that does not exist yet, and none touches a real server. On a Mac you see no window. On Linux they need a screen, which can be a hidden one (`xvfb-run`):
 
 ```bash
 node crates/app/tests/ai.mjs /tmp/ai-check
@@ -88,6 +88,7 @@ node crates/app/tests/extra.mjs /tmp/add-on-check
 node crates/app/tests/windows.mjs /tmp/windows-check
 node crates/app/tests/calls.mjs /tmp/calls-check
 node crates/app/tests/front.mjs /tmp/front-check
+node crates/app/tests/welcome.mjs /tmp/welcome-check
 ```
 
 Add a test that fails without your change, and say what a person would notice. If you used an AI tool, that is fine. You are still the one who has read the change and answers for it.

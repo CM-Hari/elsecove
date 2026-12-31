@@ -4,7 +4,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value};
 use std::{
     fs,
-    io::Write,
+    io::{ErrorKind, Write},
     path::{Path, PathBuf},
 };
 
@@ -93,6 +93,9 @@ pub struct Saved {
     pub favs: Vec<Fav>,
     /// Makes the names of the profiles on disk different for every install.
     pub seed: String,
+    /// The welcome has not been finished or skipped yet. Only a new install starts with it.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub welcome: bool,
     /// Kept as it is: written by a part that is not here yet, or by a newer version.
     #[serde(flatten)]
     pub rest: Map<String, Value>,
@@ -112,6 +115,7 @@ impl Default for Saved {
             order: Vec::new(),
             favs: serde_json::from_str(include_str!("favourites.json")).unwrap_or_default(),
             seed: String::new(),
+            welcome: false,
             rest: Map::new(),
         }
     }
@@ -126,7 +130,7 @@ impl Store {
     pub fn open(folder: &Path) -> Self {
         let file = folder.join("state.json");
         let mut now = match fs::read(&file) {
-            Err(_) => Saved::default(),
+            Err(e) => Saved { welcome: e.kind() == ErrorKind::NotFound, ..Saved::default() },
             Ok(bytes) => read(&bytes).unwrap_or_else(|| {
                 // Never write over something that could not be read: it may be worth saving by hand.
                 let _ = fs::rename(&file, folder.join("state.unreadable.json"));
@@ -179,4 +183,24 @@ pub fn profile_id(seed: &str, name: &str) -> [u8; 16] {
         h = (h ^ u128::from(b)).wrapping_mul(0x0000_0000_0100_0000_0000_0000_0000_013b);
     }
     h.to_be_bytes()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_a_new_install_is_welcomed() {
+        let folder = std::env::temp_dir().join(format!("welcome-{}", private::word()));
+        let mut store = Store::open(&folder);
+        assert!(store.now.welcome);
+        store.save();
+        assert!(Store::open(&folder).now.welcome, "ended in the middle of it, so it comes again");
+        store.now.welcome = false;
+        store.save();
+        assert!(!Store::open(&folder).now.welcome);
+        fs::write(folder.join("state.json"), r#"{"seed":"a"}"#).unwrap();
+        assert!(!Store::open(&folder).now.welcome, "an update of a version that did not have it");
+        fs::remove_dir_all(&folder).unwrap();
+    }
 }

@@ -51,6 +51,8 @@ const CLASS: PCWSTR = w!("EngineWindow");
 const CLEAR: PCWSTR = w!("EngineGlass");
 /// What is behind the sidebar, where the Mac shows its frosted glass.
 const GROUND: [u32; 2] = [0xe9_e9_eb, 0x27_27_2a];
+/// The same for the welcome.
+const NIGHT: u32 = 0x0a_09_09;
 /// Close, minimize and maximize.
 const LIGHTS: [u32; 3] = [0xff_5f_57, 0xfe_bc_2e, 0x28_c8_40];
 const LIGHT: f64 = 14.;
@@ -84,6 +86,8 @@ pub(super) struct Frame {
     hover: Cell<bool>,
     pressed: Cell<Option<usize>>,
     active: Cell<bool>,
+    /// Black behind everything.
+    night: Cell<bool>,
     /// How it was before it filled the screen.
     before: Cell<Option<(WINDOWPLACEMENT, WINDOW_STYLE)>>,
 }
@@ -203,7 +207,7 @@ impl Frame {
     }
 
     fn ground(&self, pen: HDC) {
-        let c = GROUND[usize::from(super::phone::dark(self.main))];
+        let c = if self.night.get() { NIGHT } else { GROUND[usize::from(super::phone::dark(self.main))] };
         unsafe {
             let brush = CreateSolidBrush(COLORREF((c >> 16) | (c & 0xff00) | ((c & 255) << 16)));
             let mut area = RECT::default();
@@ -735,6 +739,7 @@ impl Window {
                 hover: Cell::new(false),
                 pressed: Cell::new(None),
                 active: Cell::new(false),
+                night: Cell::default(),
                 before: Cell::new(None),
             });
             root.belongs(&frame);
@@ -789,6 +794,12 @@ impl Window {
 
     pub fn set_title(&self, text: &str) {
         let _ = unsafe { SetWindowTextW(self.0.win, &HSTRING::from(text)) };
+    }
+
+    /// Black behind everything, while the welcome lies over it.
+    pub fn night(&self, yes: bool) {
+        self.0.night.set(yes);
+        let _ = unsafe { InvalidateRect(Some(self.0.win), None, true) };
     }
 
     pub fn show_buttons(&self, yes: bool) {

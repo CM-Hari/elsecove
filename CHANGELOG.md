@@ -1,5 +1,9 @@
 # Changes
 
+## 0.1.3 (31 December 2026)
+
+A new install now starts with a welcome: a short film, which on the Mac plays over your whole screen, and four steps that connect to your server, find the app that runs there, show three keys, and set up your AI tool. It can be skipped at any time, and **Welcome to Elsecove** in the menu shows it again. It does not appear after an update.
+
 ## 0.1.2 (30 December 2026)
 
 Elsecove is now open source, under the [GNU General Public License, version 3](https://github.com/CM-Hari/elsecove/blob/main/LICENSE). You may use it for anything, also at work. You may change it and pass it on, as long as the people who get it can also get its source code under the same licence.

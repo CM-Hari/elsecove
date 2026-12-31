@@ -1,0 +1,11 @@
+/* The film over the whole screen. What is on the screen shows through a dimmed pane, dark enough for the film to be read on a white page. */
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: transparent; font: 13px/1.45 system-ui, sans-serif; user-select: none; cursor: default; }
+p { margin: 0; } button { font: inherit; border: 0; background: none; text-align: left; }
+#welcome .dim { position: absolute; inset: 0; background: #0a0909; opacity: 0; transition: opacity 700ms ease; } #welcome.on .dim { opacity: .66; }
+#welcome .frame { position: absolute; container-type: size; overflow: hidden; border-radius: 16px; } #welcome.over .door { inset: 0; opacity: 0; }
+#welcome.over :is(.code, .tag, .skip) { text-shadow: 0 0 2px rgb(10 9 9 / .5), 0 1px 14px rgb(10 9 9 / .7); }
+#welcome.over .code { font-size: clamp(18px, 2.9vw, 52px); } #welcome.over .code i { color: #a8a49b; } #welcome.over .tag { color: var(--paper); font-size: clamp(16px, 1.8vw, 28px); }
+#welcome.over .skip { inset: auto 32px 28px auto; color: var(--paper); opacity: 0; transition: opacity 400ms ease, transform 160ms var(--ease-out); } #welcome.on .skip { opacity: .72; } #welcome.on .skip:hover { opacity: 1; }
+#welcome.leaving :is(.film, .frame, .dot, .skip) { opacity: 0; transition: opacity 260ms ease; } #welcome.leaving .dim { opacity: 0; transition: opacity 600ms ease; }
+#welcome.over:not(.on) .skip, #welcome.leaving .skip { pointer-events: none; }
