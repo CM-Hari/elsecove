@@ -27,6 +27,12 @@ The app is written in Rust. It has no browser engine of its own and uses the one
 > [!NOTE]
 > This is an early version. [TODO.md](TODO.md) says what was seen working and what is missing. It began as an Electron app, which these documents call "the original". [docs/differences.md](docs/differences.md) says what has changed since.
 
+## Product video
+
+[![Watch the product video on YouTube. The picture shows two Elsecove windows in front of a row of servers, both with localhost:3000 open, each on a different server](docs/pictures/film.jpg)](https://www.youtube.com/watch?v=NeAikqigK68)
+
+One minute: an app on a server opens at `localhost:3000`, two servers stay apart, the page is checked on phones and tablets, and a request is changed and sent again.
+
 ## What you get
 
 - A space for each server, with its own colour, tabs, logins and cookies, so two servers' `localhost:3000` never mix
